@@ -15,16 +15,10 @@ import analyticsRoutes from './routes/analytics';
 
 const app = express();
 
-const corsOriginEnv = process.env.CORS_ORIGIN || '*';
-const allowedOrigins = corsOriginEnv === '*' ? null : corsOriginEnv.split(',');
-
+// TEMPORARY FIX: Allow all origins for hackathon deadline
 app.use(
   cors({
-    origin: (origin, cb) => {
-      if (!allowedOrigins) return cb(null, true); // wildcard — allow all
-      if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
-      cb(new Error('Not allowed by CORS'));
-    },
+    origin: '*', // Allow all origins temporarily
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: false,
@@ -59,12 +53,12 @@ export const handler = async (event: unknown, context: unknown) => {
   return serverlessHandler(event as object, context as object);
 };
 
-// Local development server
-if (process.env.NODE_ENV !== 'production') {
+// Start Express server when NOT running inside AWS Lambda (e.g. Railway, local dev)
+if (!process.env.AWS_LAMBDA_FUNCTION_NAME) {
   const PORT = process.env.PORT || 3000;
   connectDB()
     .then(() => {
-      app.listen(PORT, () => console.log(`Dev server running on http://localhost:${PORT}`));
+      app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
     })
     .catch((err) => {
       console.error('DB connection failed:', err);
