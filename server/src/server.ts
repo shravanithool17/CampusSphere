@@ -15,11 +15,13 @@ import analyticsRoutes from './routes/analytics';
 
 const app = express();
 
-const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173').split(',');
+const corsOriginEnv = process.env.CORS_ORIGIN || '*';
+const allowedOrigins = corsOriginEnv === '*' ? null : corsOriginEnv.split(',');
 
 app.use(
   cors({
     origin: (origin, cb) => {
+      if (!allowedOrigins) return cb(null, true); // wildcard — allow all
       if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
       cb(new Error('Not allowed by CORS'));
     },
@@ -47,7 +49,13 @@ app.use(errorHandler);
 // DB connection is cached; connectDB() is a no-op after the first call.
 const serverlessHandler = serverless(app);
 export const handler = async (event: unknown, context: unknown) => {
-  await connectDB();
+  try {
+    await connectDB();
+  } catch (err) {
+    console.error('DB connection failed:', err);
+    // Still serve the request — health check and CORS preflight work without DB;
+    // actual data routes will fail with 500 but Lambda won't hard-crash.
+  }
   return serverlessHandler(event as object, context as object);
 };
 
