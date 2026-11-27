@@ -4,13 +4,14 @@ import { sendSuccess, sendCreated, sendPaginated } from '../utils/responses';
 
 export async function getComplaints(req: Request, res: Response, next: NextFunction) {
   try {
-    const { status, category, hostel, priority, page, limit } = req.query as Record<string, string>;
+    const { status, category, hostel, priority, overdue, page, limit } = req.query as Record<string, string>;
     const pageNum = page ? parseInt(page) : 1;
     const limitNum = limit ? parseInt(limit) : 20;
     const result = await complaintService.getComplaints(
-      { status, category, hostel, priority, page: pageNum, limit: limitNum },
+      { status, category, hostel, priority, overdue: overdue === 'true', page: pageNum, limit: limitNum },
       req.user!.userId,
-      req.user!.role
+      req.user!.role,
+      req.user!.assignedHostel
     );
     sendPaginated(res, result.complaints, {
       total: result.total,
@@ -41,7 +42,7 @@ export async function createComplaint(req: Request, res: Response, next: NextFun
     const complaint = await complaintService.createComplaint(
       req.body,
       req.user!.userId,
-      req.user!.email
+      req.user!.fullName
     );
     sendCreated(res, { complaint }, 'Complaint submitted');
   } catch (err) {
@@ -54,7 +55,9 @@ export async function updateComplaint(req: Request, res: Response, next: NextFun
     const complaint = await complaintService.updateComplaint(
       req.params.id,
       req.body,
-      req.user!.userId
+      req.user!.userId,
+      req.user!.role,
+      req.user!.assignedHostel
     );
     sendSuccess(res, { complaint }, 'Complaint updated');
   } catch (err) {
@@ -73,7 +76,7 @@ export async function deleteComplaint(req: Request, res: Response, next: NextFun
 
 export async function getStats(req: Request, res: Response, next: NextFunction) {
   try {
-    const stats = await complaintService.getComplaintStats(req.user!.userId, req.user!.role);
+    const stats = await complaintService.getComplaintStats(req.user!.userId, req.user!.role, req.user!.assignedHostel);
     sendSuccess(res, stats);
   } catch (err) {
     next(err);

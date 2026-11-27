@@ -2,6 +2,13 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "campussphere-server",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000,
+      "cwd": "server"
+    },
+    {
       "name": "campussphere-client",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],

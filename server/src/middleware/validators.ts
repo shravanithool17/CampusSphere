@@ -58,3 +58,25 @@ export const validateUpdateComplaint = [
   body('resolutionNotes').optional().trim().isLength({ max: 1000 }),
   handleValidation,
 ];
+
+export const validateCreateLocation = [
+  body('name').trim().isLength({ min: 3, max: 200 }).withMessage('Name must be 3–200 chars'),
+  body('hostel').trim().notEmpty().withMessage('Hostel is required'),
+  body('facilityType')
+    .isIn(['Washroom', 'Common Room', 'Corridor', 'Laundry', 'Parking', 'Gym', 'Cafeteria', 'Library', 'Lab', 'Classroom', 'Other'])
+    .withMessage('Invalid facility type'),
+  body('building').optional().trim(),
+  body('floor').optional().trim(),
+  body('description').optional().trim().isLength({ max: 500 }),
+  handleValidation,
+];
+
+export const validateUpdateLocation = [
+  body('name').optional().trim().isLength({ min: 3, max: 200 }),
+  body('hostel').optional().trim().notEmpty(),
+  body('facilityType')
+    .optional()
+    .isIn(['Washroom', 'Common Room', 'Corridor', 'Laundry', 'Parking', 'Gym', 'Cafeteria', 'Library', 'Lab', 'Classroom', 'Other']),
+  body('isActive').optional().isBoolean(),
+  handleValidation,
+];

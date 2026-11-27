@@ -23,6 +23,7 @@ export interface CreateComplaintPayload {
   roomNumber: string;
   description: string;
   imageUrl?: string;
+  locationCode?: string;
 }
 
 export interface UpdateComplaintPayload {

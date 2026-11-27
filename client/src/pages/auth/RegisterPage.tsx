@@ -37,7 +37,7 @@ export default function RegisterPage() {
       if (form.role === 'hostel_admin' && form.assignedHostel) {
         payload.assignedHostel = form.assignedHostel;
       }
-      await register(payload as Parameters<typeof register>[0]);
+      await register(payload as unknown as Parameters<typeof register>[0]);
       navigate(form.role === 'student' ? '/dashboard' : '/admin', { replace: true });
     } catch (err: unknown) {
       const msg =
@@ -96,18 +96,7 @@ export default function RegisterPage() {
           />
         </div>
 
-        <div>
-          <label className="mb-1.5 block text-sm font-medium text-gray-700">Role</label>
-          <select
-            value={form.role}
-            onChange={(e) => set('role', e.target.value)}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm shadow-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-          >
-            <option value="student">Student</option>
-            <option value="hostel_admin">Hostel Admin</option>
-            <option value="college_admin">College Admin</option>
-          </select>
-        </div>
+        <input type="hidden" value="student" />
 
         {form.role === 'student' && (
           <>

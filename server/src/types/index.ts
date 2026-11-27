@@ -11,6 +11,8 @@ export interface JwtPayload {
   userId: string;
   email: string;
   role: UserRole;
+  fullName: string;
+  assignedHostel?: string;
   iat?: number;
   exp?: number;
 }

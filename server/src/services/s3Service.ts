@@ -2,6 +2,7 @@ import { PutObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { s3Client, S3_BUCKET } from '../config/aws';
 import { v4 as uuidv4 } from 'uuid';
+import { ValidationError } from '../utils/errors';
 
 const ALLOWED_TYPES: Record<string, string> = {
   'image/jpeg': 'jpg',
@@ -16,7 +17,7 @@ export async function generatePresignedUploadUrl(
   mimeType: string
 ): Promise<{ uploadUrl: string; key: string; fileUrl: string }> {
   if (!validateImageType(mimeType)) {
-    throw new Error('Only JPG and PNG images are allowed');
+    throw new ValidationError('Only JPG and PNG images are allowed');
   }
   const ext = ALLOWED_TYPES[mimeType];
   const key = `complaints/${uuidv4()}.${ext}`;

@@ -51,7 +51,7 @@ UserSchema.methods.comparePassword = async function (candidate: string): Promise
 
 UserSchema.set('toJSON', {
   transform: (_doc, ret) => {
-    delete ret.password;
+    delete (ret as unknown as Record<string, unknown>).password;
     return ret;
   },
 });

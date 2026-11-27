@@ -12,6 +12,9 @@ import CreateComplaintPage from './pages/student/CreateComplaintPage';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 import ManageComplaintsPage from './pages/admin/ManageComplaintsPage';
 import CreateAnnouncementPage from './pages/admin/CreateAnnouncementPage';
+import ManageLocationsPage from './pages/admin/ManageLocationsPage';
+import CampusPulsePage from './pages/admin/CampusPulsePage';
+import ReportPage from './pages/student/ReportPage';
 
 function RootRedirect() {
   const { isAuthenticated, user } = useAuth();
@@ -45,10 +48,15 @@ export default function App() {
           <Route element={<ProtectedRoute roles={['hostel_admin', 'college_admin']} />}>
             <Route path="/admin" element={<AdminDashboardPage />} />
             <Route path="/admin/complaints" element={<ManageComplaintsPage />} />
+            <Route path="/admin/locations" element={<ManageLocationsPage />} />
+            <Route path="/admin/pulse" element={<CampusPulsePage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['college_admin']} />}>
             <Route path="/admin/announcements/new" element={<CreateAnnouncementPage />} />
           </Route>
+
+          {/* Public QR report page */}
+          <Route path="/report/:code" element={<ReportPage />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

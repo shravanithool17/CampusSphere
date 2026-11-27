@@ -33,6 +33,17 @@ export type ComplaintStatus = 'Submitted' | 'Under Review' | 'In Progress' | 'Re
 export type ComplaintPriority = 'Low' | 'Medium' | 'High';
 export type ComplaintCategory = 'Plumbing' | 'Electricity' | 'Furniture' | 'Cleanliness' | 'Other';
 
+export interface AiSuggestions {
+  suggestedCategory?: string;
+  suggestedPriority?: string;
+  summary?: string;
+  department?: string;
+  duplicateIds?: string[];
+  confidence?: number;
+  source: 'ai' | 'rule-based';
+  analyzedAt: string;
+}
+
 export interface Complaint {
   _id: string;
   studentId: string;
@@ -44,11 +55,46 @@ export interface Complaint {
   imageUrl?: string;
   status: ComplaintStatus;
   priority: ComplaintPriority;
+  locationId?: string;
+  locationCode?: string;
+  slaDeadline?: string;
+  aiSuggestions?: AiSuggestions;
   assignedTo?: string;
   resolutionNotes?: string;
   resolvedAt?: string;
   resolvedBy?: string;
   submittedAt: string;
+}
+
+export type FacilityType =
+  | 'Washroom' | 'Common Room' | 'Corridor' | 'Laundry' | 'Parking'
+  | 'Gym' | 'Cafeteria' | 'Library' | 'Lab' | 'Classroom' | 'Other';
+
+export interface CampusLocation {
+  _id: string;
+  locationCode: string;
+  name: string;
+  hostel: string;
+  building?: string;
+  floor?: string;
+  facilityType: FacilityType;
+  description?: string;
+  isActive: boolean;
+  createdAt: string;
+}
+
+export interface CampusPulse {
+  summary: {
+    totalPending: number;
+    resolved: number;
+    overdue: number;
+    avgResolutionHours: number | null;
+  };
+  byStatus: { name: string; value: number }[];
+  byCategory: { name: string; value: number }[];
+  byHostel: { hostel: string; total: number; resolved: number; pending: number }[];
+  hotspots: { _id: string; count: number; name?: string; hostel?: string; locationCode?: string }[];
+  repeatLocations: { _id: string; count: number; name?: string; hostel?: string }[];
 }
 
 export interface ComplaintStats {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, CheckCircle, Clock, Megaphone, Plus } from 'lucide-react';
+import { FileText, CheckCircle, Clock, Plus } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { getComplaintStats, getComplaints } from '../../services/complaintService';
 import { getAnnouncements } from '../../services/announcementService';

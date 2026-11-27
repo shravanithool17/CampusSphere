@@ -7,8 +7,16 @@ const SECRET = () => {
   return s;
 };
 
-export function generateToken(userId: string, email: string, role: UserRole): string {
-  return jwt.sign({ userId, email, role }, SECRET(), { expiresIn: '24h' });
+export function generateToken(
+  userId: string,
+  email: string,
+  role: UserRole,
+  fullName: string,
+  assignedHostel?: string
+): string {
+  const payload: Record<string, unknown> = { userId, email, role, fullName };
+  if (assignedHostel) payload.assignedHostel = assignedHostel;
+  return jwt.sign(payload, SECRET(), { expiresIn: '24h' });
 }
 
 export function verifyToken(token: string): JwtPayload {

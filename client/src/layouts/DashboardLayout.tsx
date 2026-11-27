@@ -10,6 +10,8 @@ import {
   Menu,
   X,
   User,
+  MapPin,
+  BarChart2,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -40,12 +42,16 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
     { to: '/admin', icon: <LayoutDashboard size={18} />, label: 'Dashboard' },
     { to: '/announcements', icon: <Megaphone size={18} />, label: 'Announcements' },
     { to: '/admin/complaints', icon: <ClipboardList size={18} />, label: 'Complaints' },
+    { to: '/admin/locations', icon: <MapPin size={18} />, label: 'Locations' },
+    { to: '/admin/pulse', icon: <BarChart2 size={18} />, label: 'Campus Pulse' },
   ];
 
   const collegeAdminNav: NavItem[] = [
     { to: '/admin', icon: <LayoutDashboard size={18} />, label: 'Dashboard' },
     { to: '/announcements', icon: <Megaphone size={18} />, label: 'Announcements' },
     { to: '/admin/complaints', icon: <ClipboardList size={18} />, label: 'Complaints' },
+    { to: '/admin/locations', icon: <MapPin size={18} />, label: 'Locations' },
+    { to: '/admin/pulse', icon: <BarChart2 size={18} />, label: 'Campus Pulse' },
     {
       to: '/admin/announcements/new',
       icon: <Plus size={18} />,

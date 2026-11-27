@@ -10,6 +10,8 @@ import authRoutes from './routes/auth';
 import announcementRoutes from './routes/announcements';
 import complaintRoutes from './routes/complaints';
 import uploadRoutes from './routes/upload';
+import locationRoutes from './routes/locations';
+import analyticsRoutes from './routes/analytics';
 
 const app = express();
 
@@ -36,6 +38,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/announcements', announcementRoutes);
 app.use('/api/complaints', complaintRoutes);
 app.use('/api/upload', uploadRoutes);
+app.use('/api/locations', locationRoutes);
+app.use('/api/analytics', analyticsRoutes);
 
 app.use(errorHandler);
 
@@ -44,7 +48,7 @@ app.use(errorHandler);
 const serverlessHandler = serverless(app);
 export const handler = async (event: unknown, context: unknown) => {
   await connectDB();
-  return serverlessHandler(event, context);
+  return serverlessHandler(event as object, context as object);
 };
 
 // Local development server
