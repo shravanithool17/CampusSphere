@@ -1,23 +1,23 @@
 import { Request, Response, NextFunction } from 'express';
 import * as complaintService from '../services/complaintService';
-import { sendSuccess, sendCreated } from '../utils/responses';
+import { sendSuccess, sendCreated, sendPaginated } from '../utils/responses';
 
 export async function getComplaints(req: Request, res: Response, next: NextFunction) {
   try {
     const { status, category, hostel, priority, page, limit } = req.query as Record<string, string>;
+    const pageNum = page ? parseInt(page) : 1;
+    const limitNum = limit ? parseInt(limit) : 20;
     const result = await complaintService.getComplaints(
-      {
-        status,
-        category,
-        hostel,
-        priority,
-        page: page ? parseInt(page) : 1,
-        limit: limit ? parseInt(limit) : 20,
-      },
+      { status, category, hostel, priority, page: pageNum, limit: limitNum },
       req.user!.userId,
       req.user!.role
     );
-    sendSuccess(res, result);
+    sendPaginated(res, result.complaints, {
+      total: result.total,
+      page: pageNum,
+      limit: limitNum,
+      pages: Math.ceil(result.total / limitNum),
+    });
   } catch (err) {
     next(err);
   }
@@ -74,7 +74,7 @@ export async function deleteComplaint(req: Request, res: Response, next: NextFun
 export async function getStats(req: Request, res: Response, next: NextFunction) {
   try {
     const stats = await complaintService.getComplaintStats(req.user!.userId, req.user!.role);
-    sendSuccess(res, { stats });
+    sendSuccess(res, stats);
   } catch (err) {
     next(err);
   }

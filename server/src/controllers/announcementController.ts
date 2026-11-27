@@ -1,17 +1,24 @@
 import { Request, Response, NextFunction } from 'express';
 import * as announcementService from '../services/announcementService';
-import { sendSuccess, sendCreated } from '../utils/responses';
+import { sendSuccess, sendCreated, sendPaginated } from '../utils/responses';
 
 export async function getAnnouncements(req: Request, res: Response, next: NextFunction) {
   try {
     const { category, search, page, limit } = req.query as Record<string, string>;
+    const pageNum = page ? parseInt(page) : 1;
+    const limitNum = limit ? parseInt(limit) : 20;
     const result = await announcementService.getAllAnnouncements({
       category,
       search,
-      page: page ? parseInt(page) : 1,
-      limit: limit ? parseInt(limit) : 20,
+      page: pageNum,
+      limit: limitNum,
     });
-    sendSuccess(res, result);
+    sendPaginated(res, result.announcements, {
+      total: result.total,
+      page: pageNum,
+      limit: limitNum,
+      pages: Math.ceil(result.total / limitNum),
+    });
   } catch (err) {
     next(err);
   }

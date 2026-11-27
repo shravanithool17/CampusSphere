@@ -15,7 +15,8 @@ export async function register(data: RegisterData) {
   if (existing) throw new ValidationError('Email already registered');
 
   const user = await User.create({ ...data, role: 'student' });
-  return user.toJSON();
+  const token = generateToken(String(user._id), user.email, user.role);
+  return { token, user: user.toJSON() };
 }
 
 export async function login(email: string, password: string) {
