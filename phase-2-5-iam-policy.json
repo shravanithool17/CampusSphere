@@ -1,0 +1,192 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "MFARequired",
+      "Effect": "Deny",
+      "Action": [
+        "lambda:*",
+        "apigateway:*",
+        "amplify:*",
+        "iam:*",
+        "s3:*",
+        "logs:*",
+        "ce:*",
+        "budgets:*"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "BoolIfExists": {
+          "aws:MultiFactorAuthPresent": "false"
+        }
+      }
+    },
+    {
+      "Sid": "S3BucketManagement",
+      "Effect": "Allow",
+      "Action": [
+        "s3:CreateBucket",
+        "s3:PutBucketEncryption",
+        "s3:PutBucketPublicAccessBlock",
+        "s3:PutBucketCors",
+        "s3:GetBucketEncryption",
+        "s3:GetBucketPublicAccessBlock",
+        "s3:GetBucketCors",
+        "s3:ListBucket",
+        "s3:GetObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::campussphere-images-*",
+        "arn:aws:s3:::campussphere-images-*/*"
+      ]
+    },
+    {
+      "Sid": "LambdaFunctionManagement",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:CreateFunction",
+        "lambda:UpdateFunctionCode",
+        "lambda:UpdateFunctionConfiguration",
+        "lambda:GetFunction",
+        "lambda:DeleteFunction",
+        "lambda:AddPermission",
+        "lambda:RemovePermission",
+        "lambda:GetPolicy",
+        "lambda:ListFunctions",
+        "lambda:TagResource",
+        "lambda:UntagResource"
+      ],
+      "Resource": "arn:aws:lambda:us-east-1:509306733695:function:campussphere-*"
+    },
+    {
+      "Sid": "LambdaPassRoleToCampusSphereExecutionRoleOnly",
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole"
+      ],
+      "Resource": "arn:aws:iam::509306733695:role/CampusSphere-Lambda-Execution-Role",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "lambda.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "APIGatewayManagement",
+      "Effect": "Allow",
+      "Action": [
+        "apigateway:GET",
+        "apigateway:POST",
+        "apigateway:PUT",
+        "apigateway:DELETE",
+        "apigateway:PATCH"
+      ],
+      "Resource": [
+        "arn:aws:apigateway:us-east-1::/apis/*",
+        "arn:aws:apigateway:us-east-1::/apis/*/stages/*",
+        "arn:aws:apigateway:us-east-1::/apis/*/integrations/*"
+      ]
+    },
+    {
+      "Sid": "AmplifyDeployment",
+      "Effect": "Allow",
+      "Action": [
+        "amplify:CreateApp",
+        "amplify:UpdateApp",
+        "amplify:GetApp",
+        "amplify:ListApps",
+        "amplify:DeleteApp",
+        "amplify:CreateBranch",
+        "amplify:UpdateBranch",
+        "amplify:GetBranch",
+        "amplify:ListBranches",
+        "amplify:DeleteBranch",
+        "amplify:StartDeployment",
+        "amplify:GetDomainAssociation",
+        "amplify:CreateDomainAssociation",
+        "amplify:DeleteDomainAssociation"
+      ],
+      "Resource": "arn:aws:amplify:us-east-1:509306733695:apps/campussphere*"
+    },
+    {
+      "Sid": "IAMRoleManagementCampusSphereOnly",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateRole",
+        "iam:GetRole",
+        "iam:ListRoles",
+        "iam:PutRolePolicy",
+        "iam:GetRolePolicy",
+        "iam:ListRolePolicies",
+        "iam:AttachRolePolicy",
+        "iam:ListAttachedRolePolicies",
+        "iam:DeleteRolePolicy",
+        "iam:DeleteRole",
+        "iam:TagRole",
+        "iam:UntagRole"
+      ],
+      "Resource": "arn:aws:iam::509306733695:role/CampusSphere-*"
+    },
+    {
+      "Sid": "IAMPolicyManagementCampusSphereOnly",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreatePolicy",
+        "iam:GetPolicy",
+        "iam:ListPolicies",
+        "iam:CreatePolicyVersion",
+        "iam:GetPolicyVersion",
+        "iam:ListPolicyVersions",
+        "iam:DeletePolicyVersion"
+      ],
+      "Resource": "arn:aws:iam::509306733695:policy/CampusSphere-*"
+    },
+    {
+      "Sid": "CloudWatchLogsManagement",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents",
+        "logs:DescribeLogGroups",
+        "logs:DescribeLogStreams",
+        "logs:GetLogEvents",
+        "logs:DeleteLogGroup",
+        "logs:DeleteLogStream"
+      ],
+      "Resource": "arn:aws:logs:us-east-1:509306733695:log-group:/aws/lambda/campussphere-*"
+    },
+    {
+      "Sid": "BudgetAlertsAndMonitoring",
+      "Effect": "Allow",
+      "Action": [
+        "ce:GetCostAndUsage",
+        "ce:GetCostForecast",
+        "budgets:CreateBudget",
+        "budgets:DescribeBudgets",
+        "budgets:UpdateBudget",
+        "budgets:DeleteBudget",
+        "budgets:CreateNotification",
+        "budgets:DeleteNotification"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ReadOnlyOperations",
+      "Effect": "Allow",
+      "Action": [
+        "sts:GetCallerIdentity",
+        "iam:GetUser",
+        "iam:ListUsers",
+        "iam:ListRoles",
+        "iam:GetRole",
+        "iam:ListPolicies",
+        "iam:GetPolicy",
+        "cloudtrail:LookupEvents",
+        "ec2:DescribeRegions",
+        "s3:ListAllMyBuckets"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

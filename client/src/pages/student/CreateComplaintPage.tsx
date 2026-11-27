@@ -1,6 +1,7 @@
 import { useState, useRef, type FormEvent, type ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Upload, X } from 'lucide-react';
+import toast from 'react-hot-toast';
 import { useAuth } from '../../contexts/AuthContext';
 import { createComplaint } from '../../services/complaintService';
 import { getPresignedUrl, uploadToS3 } from '../../services/uploadService';
@@ -69,6 +70,7 @@ export default function CreateComplaintPage() {
         imageUrl,
       });
 
+      toast.success('Complaint submitted successfully!');
       navigate('/complaints');
     } catch (err: unknown) {
       const msg =
@@ -78,6 +80,7 @@ export default function CreateComplaintPage() {
             err.message)
           : 'Failed to submit complaint.';
       setError(msg);
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }

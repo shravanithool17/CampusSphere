@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import toast from 'react-hot-toast';
 import { createAnnouncement } from '../../services/announcementService';
 import type { AnnouncementCategory } from '../../types';
 
@@ -37,6 +38,7 @@ export default function CreateAnnouncementPage() {
         isImportant: form.isImportant,
         tags,
       });
+      toast.success('Announcement published!');
       navigate('/announcements');
     } catch (err: unknown) {
       const msg =
@@ -46,6 +48,7 @@ export default function CreateAnnouncementPage() {
             err.message)
           : 'Failed to create announcement.';
       setError(msg);
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }

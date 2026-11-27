@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ClipboardList } from 'lucide-react';
+import toast from 'react-hot-toast';
 import { getComplaints, updateComplaint } from '../../services/complaintService';
 import type { Complaint, ComplaintStatus, ComplaintPriority } from '../../types';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
@@ -39,8 +40,9 @@ export default function ManageComplaintsPage() {
     try {
       const updated = await updateComplaint(id, { status });
       setComplaints((prev) => prev.map((c) => (c._id === id ? updated : c)));
+      toast.success(`Status updated to "${status}"`);
     } catch {
-      // silent — keep existing state
+      toast.error('Failed to update status');
     } finally {
       setUpdating(null);
     }
@@ -51,8 +53,9 @@ export default function ManageComplaintsPage() {
     try {
       const updated = await updateComplaint(id, { priority });
       setComplaints((prev) => prev.map((c) => (c._id === id ? updated : c)));
+      toast.success(`Priority updated to "${priority}"`);
     } catch {
-      // silent
+      toast.error('Failed to update priority');
     } finally {
       setUpdating(null);
     }
