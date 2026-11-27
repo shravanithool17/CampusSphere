@@ -22,8 +22,10 @@ export default function LoginPage() {
     } catch (err: unknown) {
       const msg =
         err instanceof Error
-          ? (err as { response?: { data?: { message?: string } } }).response?.data?.message ??
-            err.message
+          ? ((err as { response?: { data?: { message?: string; error?: string } } }).response?.data
+              ?.message ??
+              (err as { response?: { data?: { error?: string } } }).response?.data?.error ??
+              err.message)
           : 'Login failed. Please check your credentials.';
       setError(msg);
     }

@@ -4,8 +4,8 @@ import { sendSuccess, sendCreated } from '../utils/responses';
 
 export async function register(req: Request, res: Response, next: NextFunction) {
   try {
-    const user = await authService.register(req.body);
-    sendCreated(res, { user }, 'Registration successful');
+    const result = await authService.register(req.body);
+    sendCreated(res, result, 'Registration successful');
   } catch (err) {
     next(err);
   }

@@ -42,8 +42,10 @@ export default function RegisterPage() {
     } catch (err: unknown) {
       const msg =
         err instanceof Error
-          ? (err as { response?: { data?: { message?: string } } }).response?.data?.message ??
-            err.message
+          ? ((err as { response?: { data?: { message?: string; error?: string } } }).response?.data
+              ?.message ??
+              (err as { response?: { data?: { error?: string } } }).response?.data?.error ??
+              err.message)
           : 'Registration failed.';
       setError(msg);
     }
@@ -90,7 +92,7 @@ export default function RegisterPage() {
             value={form.password}
             onChange={(e) => set('password', e.target.value)}
             className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm shadow-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-            placeholder="Min 8 characters"
+            placeholder="Min 8 chars, uppercase, lowercase, number"
           />
         </div>
 
